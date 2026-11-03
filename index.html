@@ -974,7 +974,7 @@
             const rows = items.map((item) => {
                 const chips = (item.networks || []).map((key) => `<span class="sm-chip">${escapeHtml(SOCIAL_NETWORKS.find((net) => net.key === key)?.label || key)}</span>`).join(' ');
                 const when = item.when.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-                return `<div class="sm-plan-row"><span class="text-stone-500">${escapeHtml(when)}</span><span>${escapeHtml(item.title || '')}<span class="text-stone-500"> · ${escapeHtml(item.format || '')}</span></span><span>${chips} <span class="sm-chip">${item.when <= now ? 'Due' : 'Scheduled'}</span></span></div>`;
+                return `<div class="sm-plan-row"><span class="text-stone-500">${escapeHtml(when)}</span><span>${escapeHtml(item.title || '')}<span class="text-stone-500"> · ${escapeHtml(item.format || '')}</span></span><span>${chips} ${item.status === 'published' ? `<a class="sm-chip" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer">Published</a>` : `<span class="sm-chip">${item.when <= now ? 'Due' : 'Scheduled'}</span>`}</span></div>`;
             }).join('');
             return `<div class="flex items-center justify-between text-[11px]"><span>${reached} of ${items.length} scheduled posts have reached their time</span><span>${percent}%</span></div>
                 <div class="sm-bar mt-2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-label="Content plan progress"><span style="width:${percent}%;background:#4F6656"></span></div>
