@@ -48,16 +48,17 @@
         .sm-plan-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .75rem 0; border-top: 1px solid #DDD9D0; font-size: 12px; }
         @media (max-width: 640px) { .sm-plan-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; } }
     </style>
-</head>
+    <style>#admin-view.hidden { display: none; }</style>
+<link rel="stylesheet" href="workroom.css"></head>
 <body class="min-h-screen bg-paper text-ink">
     <main id="login-view" class="flex min-h-screen items-center justify-center px-5 py-12">
-        <form id="login-form" class="w-full max-w-md border border-line bg-white p-8 shadow-sm">
+        <div class="portrait" aria-hidden="true"></div><form id="login-form" class="w-full max-w-md border border-line bg-white p-8 shadow-sm">
             <p class="text-[10px] uppercase tracking-[0.24em] text-stone-500">REMAGSTYLE / PRIVATE</p>
             <h1 class="mt-3 font-serif text-5xl font-light">The workroom</h1>
             <p class="mt-4 text-xs leading-6 text-stone-500">Sign in with your approved administrator account.</p>
             <div class="mt-8 space-y-3">
-                <input id="login-email" type="email" required autocomplete="username" placeholder="Admin email" aria-label="Admin email" class="w-full border border-line bg-paper px-4 py-3 text-xs outline-none focus:border-ink">
-                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password" class="w-full border border-line bg-paper px-4 py-3 text-xs outline-none focus:border-ink">
+                <label for="login-email">Email address</label><input id="login-email" type="email" required autocomplete="username" placeholder="Admin email" aria-label="Admin email" class="w-full border border-line bg-paper px-4 py-3 text-xs outline-none focus:border-ink">
+                <label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password" class="w-full border border-line bg-paper px-4 py-3 text-xs outline-none focus:border-ink">
                 <button class="w-full bg-ink py-3.5 text-[10px] uppercase tracking-[0.2em] text-white hover:bg-black/80">Enter workspace</button>
             </div>
             <p id="login-message" role="alert" class="mt-4 hidden border border-red-200 bg-red-50 p-3 text-[11px] text-red-700"></p>
@@ -75,10 +76,10 @@
                 <button id="mobile-menu-close" aria-label="Close navigation menu" class="focus-ring px-2 text-2xl leading-none text-stone-500 lg:hidden">&times;</button>
             </div>
             <nav id="collection-nav" aria-label="Collections" class="mt-10 space-y-1">
-                <button data-collection="orders" aria-current="page" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Orders</span><span data-count="orders">0</span></button>
-                <button data-collection="appointments" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Appointments</span><span data-count="appointments">0</span></button>
-                <button data-collection="accounts" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Accounts</span><span data-count="accounts">0</span></button>
-                <button data-collection="users" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Users</span><span data-count="users">0</span></button>
+                <button data-collection="orders" aria-current="page" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Orders</span><span data-count="orders">—</span></button>
+                <button data-collection="appointments" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Appointments</span><span data-count="appointments">—</span></button>
+                <button data-collection="accounts" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Accounts</span><span data-count="accounts">—</span></button>
+                <button data-collection="users" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Users</span><span data-count="users">—</span></button>
                 <button data-view="gallery" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Gallery</span><span data-gallery-count>0</span></button>
                 <button data-view="social" class="nav-button focus-ring flex w-full items-center justify-between px-3 py-3 text-left text-[10px] uppercase tracking-[0.16em]"><span>Social</span><span aria-hidden="true">&#8599;</span></button>
             </nav>
@@ -88,7 +89,7 @@
             </div>
         </aside>
 
-        <section class="min-w-0 p-5 sm:p-8 lg:p-12">
+        <section role="main" class="min-w-0 p-5 sm:p-8 lg:p-12">
             <header class="flex flex-col justify-between gap-5 border-b border-line pb-7 sm:flex-row sm:items-end">
                 <div class="flex items-start gap-3">
                     <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="admin-sidebar" aria-expanded="false" class="focus-ring mt-1 flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 border border-line bg-white lg:hidden">
@@ -106,12 +107,13 @@
             </header>
 
             <section id="stats-section" class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Collection totals">
-                <div class="border border-line bg-white p-4"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Orders</p><p data-stat="orders" class="mt-2 font-serif text-3xl">0</p></div>
-                <div class="border border-line bg-white p-4"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Appointments</p><p data-stat="appointments" class="mt-2 font-serif text-3xl">0</p></div>
-                <div class="border border-line bg-white p-4"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Accounts</p><p data-stat="accounts" class="mt-2 font-serif text-3xl">0</p></div>
-                <div class="border border-line bg-white p-4"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Users</p><p data-stat="users" class="mt-2 font-serif text-3xl">0</p></div>
+                <button class="metric" data-jump="orders"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Orders</p><p data-stat="orders" class="mt-2 font-serif text-3xl">—</p></button>
+                <button class="metric" data-jump="appointments"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Appointments</p><p data-stat="appointments" class="mt-2 font-serif text-3xl">—</p></button>
+                <button class="metric" data-jump="accounts"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Accounts</p><p data-stat="accounts" class="mt-2 font-serif text-3xl">—</p></button>
+                <button class="metric" data-jump="users"><p class="text-[9px] uppercase tracking-[0.16em] text-stone-500">Users</p><p data-stat="users" class="mt-2 font-serif text-3xl">—</p></button>
             </section>
 
+            <div id="queue" role="group" aria-label="Filter by workflow status"></div>
             <div id="collection-controls" class="mt-9 flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-end">
                 <div>
                     <p id="collection-kicker" class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Incoming work</p>
@@ -119,6 +121,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <input id="record-search" type="search" placeholder="Search records" aria-label="Search records" class="w-full border border-line bg-white px-3 py-2.5 text-xs outline-none focus:border-ink sm:w-56">
+                    <select id="sort-order" aria-label="Sort by date"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
                     <select id="status-filter" aria-label="Filter by status" class="hidden border border-line bg-white px-3 py-2.5 text-xs outline-none"></select>
                 </div>
             </div>
@@ -233,10 +236,11 @@
     </div>
     <div id="toast" role="status" class="fixed bottom-5 right-5 z-30 hidden max-w-sm border border-ink bg-ink px-4 py-3 text-xs text-white"></div>
 
+    <script src="season-admin.js"></script>
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-        import { getFirestore, collection, onSnapshot, updateDoc, deleteDoc, doc, setDoc, addDoc, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+        import { getFirestore, collection, getDoc, onSnapshot, updateDoc, deleteDoc, doc, setDoc, addDoc, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
         const ADMIN_UID = 'x1fOQ89476YB1e7RPxGsYlTNWKi1';
         // Customers can only pay online in GHS, and the payment Worker refuses amounts outside these limits.
@@ -276,10 +280,23 @@
             showToast.timer = setTimeout(() => $('toast').classList.add('hidden'), 4000);
         }
 
+        const loaded=new Set();
+        $('stats-section').addEventListener('click',event=>{
+            const button=event.target.closest('[data-jump]');
+            if(button)setActiveCollection(button.dataset.jump);
+        });
+        $('sort-order').addEventListener('change',renderCollection);
+        $('queue').addEventListener('click',event=>{
+            const button=event.target.closest('[data-status]');
+            if(!button)return;
+            $('status-filter').value=button.getAttribute('aria-pressed')==='true'?'All':button.dataset.status;
+            renderCollection();
+            $('queue').querySelector('[data-status="'+button.dataset.status+'"]')?.focus();
+        });
         function updateCounts() {
             for (const name of Object.keys(collections)) {
-                document.querySelector(`[data-count="${name}"]`).textContent = state.records[name].length;
-                document.querySelector(`[data-stat="${name}"]`).textContent = state.records[name].length;
+                document.querySelector(`[data-count="${name}"]`).textContent = loaded.has(name) && !state.errors[name] ? state.records[name].length : '—';
+                document.querySelector(`[data-stat="${name}"]`).textContent = loaded.has(name) && !state.errors[name] ? state.records[name].length : '—';
             }
         }
 
@@ -290,7 +307,7 @@
         }
 
         function renderCollection() {
-            if (state.socialOpen) return;
+            if (state.socialOpen || state.galleryOpen) return;
             const name = state.activeCollection;
             const config = collections[name];
             const query = $('record-search').value.trim().toLowerCase();
@@ -300,10 +317,27 @@
             $('collection-kicker').textContent = config.kicker;
             $('create-account').classList.toggle('hidden', name !== 'accounts');
             $('status-filter').classList.toggle('hidden', !config.statusOptions);
+            document.querySelectorAll('[data-jump]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.jump===name)));
+            $('queue').replaceChildren();
+            if(state.errors[name] || !loaded.has(name)){
+                $('records-list').textContent=state.errors[name]?'':'Loading '+config.label.toLowerCase()+'…';
+                renderLoadError();
+                return;
+            }
+            for(const option of config.statusOptions||[]){
+                const button=document.createElement('button');
+                button.dataset.status=option;
+                button.setAttribute('aria-pressed',String(status===option));
+                const count=state.records[name].filter(item=>(item.status||config.statusOptions[0])===option).length;
+                button.textContent=option+' · '+count;
+                $('queue').append(button);
+            }
             const records = state.records[name].filter((record) => {
                 const matchesText = [record.id, ...config.searchable.map((key) => record[key])].some((value) => String(value ?? '').toLowerCase().includes(query));
                 return matchesText && (!config.statusOptions || status === 'All' || (record.status || config.statusOptions[0]) === status);
             });
+            if($('sort-order').value==='asc') records.reverse();
+            $('collection-title').textContent=(status && status!=='All'?status:query?'Results':'All '+config.label.toLowerCase())+' · '+records.length;
             $('records-list').innerHTML = records.length ? records.map((record) => {
                 const badge = record.status || (name === 'appointments' ? 'New' : '');
                 const date = record.createdAt ? displayValue(record.createdAt) : '';
@@ -584,7 +618,7 @@
             input.min = '0';
             input.step = '0.01';
             input.max = String(MAX_ONLINE_PAYMENT);
-            input.required = true;
+            input.required = record.paymentAmount != null;
             input.value = record.paymentAmount ?? '';
             input.className = 'mt-2 w-full border border-line bg-paper px-3 py-3 text-xs';
             if (locked) { input.disabled = true; input.classList.add('opacity-60', 'cursor-not-allowed'); }
@@ -619,6 +653,7 @@
                 hint.textContent = payable
                     ? `Customers pay online in ${ONLINE_PAYMENT_CURRENCY}, with up to 2 decimal places.`
                     : `Customers can only pay online in ${ONLINE_PAYMENT_CURRENCY}. With this currency the order cannot be paid online.`;
+                if (!input.required) hint.textContent += ' Leave the amount blank to save only the order status and delivery details.';
             };
             currencySelect.addEventListener('change', updateHint);
             updateHint();
@@ -663,7 +698,8 @@
                 if (isOrderPaid(latest)) {
                     // A paid order's price and currency are never changed from here.
                     if (!isOrderPaid(record)) savedMessage = 'Changes saved. This order was just paid, so its amount and currency were left unchanged.';
-                } else {
+                } else if (latest.paymentAmount != null || $('edit-payment-amount').value.trim() || $('edit-payment-amount').validity.badInput) {
+                    // An unpriced order can advance without assigning an amount or currency.
                     const checked = checkPaymentAmount($('edit-payment-amount').value.trim());
                     if (checked.error) {
                         showToast(checked.error);
@@ -818,7 +854,7 @@
 
         function setGalleryOpen(open) {
             state.galleryOpen = open;
-            for (const id of ['stats-section', 'collection-controls', 'records-list']) $(id).classList.toggle('hidden', open);
+            for (const id of ['stats-section', 'queue', 'collection-controls', 'records-list']) $(id).classList.toggle('hidden', open);
             $('gallery-panel').classList.toggle('hidden', !open);
             $('view-kicker').textContent = open ? 'Website media' : 'Client operations';
             if (open) {
@@ -867,7 +903,7 @@
             $('social-panel').classList.toggle('hidden', !open);
             if (!open) return;
             state.galleryOpen = false;
-            for (const id of ['stats-section', 'collection-controls', 'records-list', 'gallery-panel']) $(id).classList.add('hidden');
+            for (const id of ['stats-section', 'queue', 'collection-controls', 'records-list', 'gallery-panel']) $(id).classList.add('hidden');
             $('load-error').classList.add('hidden');
             $('create-account').classList.add('hidden');
             $('view-kicker').textContent = 'Social media';
@@ -1362,11 +1398,14 @@
                 const unsubscribe = onSnapshot(collection(db, name), (snapshot) => {
                     state.records[name] = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
                     state.records[name].sort((first, second) => (second.createdAt?.toMillis?.() || 0) - (first.createdAt?.toMillis?.() || 0));
+                    loaded.add(name);
                     delete state.errors[name];
                     updateCounts();
                     renderCollection();
                 }, (error) => {
                     state.errors[name] = `Could not load ${collections[name].label.toLowerCase()} (${error.code || 'unknown error'}). Check the Firestore rules for this collection.`;
+                    updateCounts();
+                    renderCollection();
                     renderLoadError();
                     console.error(error);
                 });
@@ -1463,13 +1502,20 @@
             }
         });
 
+        const closeSeason=window.setupSeason?.({db,doc,getDoc,setDoc,authorized:()=>auth.currentUser?.uid===ADMIN_UID});
         onAuthStateChanged(auth, (user) => {
             const approved = user?.uid === ADMIN_UID;
+            if(!approved)closeSeason?.();
             $('login-view').classList.toggle('hidden', approved);
             $('admin-view').classList.toggle('hidden', !approved);
             if (!user) {
                 state.unsubscribers.forEach((unsubscribe) => unsubscribe());
                 state.unsubscribers = [];
+                loaded.clear();
+                for(const key of Object.keys(state.records))state.records[key]=[];
+                updateCounts();
+                $('records-list').replaceChildren();
+                $('queue').replaceChildren();
                 return;
             }
             if (!approved) {
