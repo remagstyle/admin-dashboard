@@ -1,0 +1,71 @@
+@font-face{font-family:Atelier;src:url(fonts/cormorant-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Atelier;src:url(fonts/cormorant-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{font-family:DM,Arial,sans-serif;background:#fcfaf6;color:#251d1a}
+body .font-serif,h1,h2,h3{font-family:Atelier,Georgia,serif;font-weight:500}
+#login-view:not(.hidden){display:grid;grid-template-columns:1fr 1fr;padding:0}
+.portrait{height:100%;background:url(atelier.webp) center 28%/cover}
+#login-form{width:85%;margin:48px auto;background:none;border:none;box-shadow:none;padding:0}
+#login-form h1,#view-title{font:500 clamp(44px,5vw,76px)/1 Atelier,Georgia,serif;letter-spacing:-.04em}
+#login-form label{display:block;font-size:14px;margin:18px 0 6px}
+#login-form input{margin:0;font-size:16px}
+#login-form button,#create-account{background:#602332;color:white;min-height:48px}
+#admin-sidebar{background:#321921;color:#fcfaf6;overflow:auto}
+#admin-sidebar p,#admin-sidebar button{color:#fcfaf6}
+#admin-sidebar .nav-button{font-size:13px;letter-spacing:.025em;text-transform:none;min-height:48px}
+#admin-sidebar button:is(:hover,[aria-current]){background:#fcfaf6;color:#602332}
+#admin-sidebar>div:first-child p:first-child{font:500 22px Atelier,Georgia,serif;letter-spacing:.05em}
+#stats-section{gap:1px;background:#dacfc4;border:1px solid #dacfc4}
+.metric{padding:18px;text-align:left;background:white;color:#602332}
+.metric p:first-child{color:inherit;font-size:11px;letter-spacing:.08em}
+.metric [data-stat]{font:500 40px/1 Atelier,Georgia,serif}
+.metric:hover,.metric[aria-pressed=true]{background:#f4ebe2;box-shadow:inset 0 -3px #602332}
+#queue:not(.hidden):not(:empty){display:flex;flex-wrap:wrap;margin-top:20px;gap:8px}
+#queue button,#sort-order{padding:10px 14px;border:1px solid #bfafa1;font-size:14px;min-height:44px}
+#queue button:is(:hover,[aria-pressed=true]){background:#602332;color:white}
+#collection-controls>div:last-child{flex-wrap:wrap}
+#collection-controls :is(input,select){font:400 15px DM,Arial,sans-serif;min-height:46px;background:white;border:1px solid #ac9b91;max-width:100%;min-width:0}
+#records-list article,#records-list button>div,#records-list button>div>span{min-width:0;overflow-wrap:anywhere;flex-wrap:wrap}
+#records-list article:hover{border-color:#602332}
+#records-list h3{font-size:29px}
+#admin-view .text-stone-500,#login-form .text-stone-500{color:#635751}
+#records-list :is(span,p){font-size:13px;letter-spacing:.025em}
+#records-list>p{grid-column:1/-1;padding:42px 18px;text-align:center;background:#f4efe7;font-size:16px}
+:focus-visible{outline:3px solid #a35e36;outline-offset:3px}
+@media(min-width:1024px){#admin-sidebar{position:sticky;top:0}}
+@media(max-width:1000px){#collection-controls{flex-direction:column;align-items:stretch}#record-search{width:100%}}
+@media(max-width:720px){
+ #login-view:not(.hidden){display:block}
+ .portrait{height:26vh}
+ .metric{padding:12px}
+ #admin-view>section{padding:16px}
+ #collection-controls>div:last-child{display:flex;gap:8px}
+ #collection-controls select{flex:1}
+ #admin-view header{flex-wrap:wrap}
+ #queue button{flex:auto;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#admin-sidebar :is(p,button).text-stone-500{color:#fcfaf6;font-size:12px}
+#admin-sidebar button.text-stone-500:hover{color:#602332}
+@media(max-width:1023px){#admin-sidebar.-translate-x-full{visibility:hidden}}
+#season-open{padding:12px;text-align:left;color:#f3d9ac!important;border-block:1px solid #795360;margin:12px 0}
+#season-open:hover{color:#541321!important}
+#season-dialog{width:min(610px,94vw);max-height:90dvh;overflow:auto;margin:auto;background:#fcfaf6;color:#31151a;border:none;padding:0}
+#season-dialog::backdrop{background:#1d0d14aa}
+#season-form{display:grid;gap:16px;padding:clamp(16px,4vw,32px);font:500 15px DM,Arial,sans-serif}
+#season-form header,#season-form footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#season-heading{font:500 34px/1 Atelier,Georgia,serif}
+#season-form button,#season-form label{min-height:44px}
+#season-form label{display:flex;align-items:center;gap:10px}
+#season-form label:has(select),#season-form label:has(input:not([type=checkbox])){display:grid;gap:5px;min-width:0}
+#season-form :is(input:not([type=checkbox]),select){background:white;border:1px solid #a9927d;padding:10px;width:100%;min-width:0;font-size:16px}
+#season-form input[type=checkbox]{width:19px;height:19px;accent-color:#602332}
+#season-form fieldset{border-block:1px solid #d6cdc1;padding:10px 0}
+#season-form legend{color:#602332;padding-right:8px}
+#season-form p{font-size:14px;line-height:1.5;margin-top:6px}
+#season-close{font-size:26px;min-width:44px}
+#season-pieces,.season-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));column-gap:14px}
+#season-form footer button{background:#602332;color:white;padding:12px 16px}
+#season-form footer #season-preview{background:#123b31}
+#season-form button:disabled{opacity:.6}
+#admin-sidebar>*{flex-shrink:0}
