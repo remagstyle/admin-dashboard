@@ -826,7 +826,7 @@
         async function copyAccountLink(id) {
             const account = state.records.accounts.find((item) => item.id === id);
             if (!account) return;
-            const link = `${new URL('../account.html', window.location.href).href}?token=${encodeURIComponent(account.accessToken || id)}`;
+            const link = `${new URL('/account.html', location.hostname === 'admin.remag.style' ? 'https://remag.style' : location.origin).href}?token=${encodeURIComponent(account.accessToken || id)}`;
             try {
                 await navigator.clipboard.writeText(link);
                 await updateDoc(doc(db, 'accounts', id), { sentAt: serverTimestamp() });
